@@ -1,0 +1,2138 @@
+manifest:
+  version: "0.1.3"
+  schema: https://a2as.org/cert/schema
+  subject:
+    name: mivaa-ai/mivaa-agentnexus
+    source: https://github.com/mivaa-ai/mivaa-agentnexus
+    branch: main
+    commit: "b540c183"
+    scope: [agents/google_adk_hybrid_agent.py, agents/hybrid_agent.py, agents/openai_tools_agent.py, config/agent_config.py,
+      config/settings.py, servers/mcp_server.py]
+  issued:
+    by: A2AS.org
+    at: '2026-02-11T16:46:15Z'
+    url: https://a2as.org/certified/agents/mivaa-ai/mivaa-agentnexus
+  signatures:
+    digest: sha256:XGOLHA7wjexRFUUg5B6Ys3I4tvDokKGSpOZVB6v6ktE
+    key: ed25519:88Fmi4gTy-A92sKt-yiuw2oVpBty9R79604joiDP3N8
+    sig: ed25519:wsXn0iLAIziEs1tVIiHM1TpB__81FULJfNbilT0pqLfO_HQNjqr7kC8phoZLGWUwStufaHzPMu0hW3iTuk-5Bg
+
+agents:
+  agent_executor:
+    type: instance
+    models: [openai/gpt-4o-mini]
+    params:
+      name: subsurface_data_analyst
+      description: Subsurface data analyst with tool execution capabilities
+      instruction: self._create_tool_execution_instruction()
+      class: ToolExecutingAgentExecutor
+
+models:
+  openai/gpt-4o-mini:
+    type: function
+    agents: [agent_executor]
+    params:
+      wrapper: LiteLlm
+      model: openai/gpt-4o-mini
+
+imports:
+  A2AServerManager: servers.a2a_server.A2AServerManager
+  abc: abc
+  Agent: google.adk.agents.Agent
+  AGENT_TYPE: config.agent_config.AGENT_TYPE
+  AgentConfig: config.settings.AgentConfig
+  AgentExecutor: langchain.agents.AgentExecutor
+  analyze_curve: robust_las_parser.analyze_curve
+  Any: typing.Any
+  as_completed: concurrent.futures.as_completed
+  asdict: dataclasses.asdict
+  asyncio: asyncio
+  BaseServer: base_server.BaseServer
+  Callable: typing.Callable
+  ChatOpenAI: langchain_openai.ChatOpenAI
+  ChatPromptTemplate: langchain_core.prompts.ChatPromptTemplate
+  check_api_key: utils.api_key_checker.check_api_key
+  Config: config.settings.Config
+  ConversationBufferMemory: langchain.memory.ConversationBufferMemory
+  ConvexHull: scipy.spatial.ConvexHull
+  correlate_wells: well_correlation.correlate_wells
+  Counter: collections.Counter
+  create_adaptive_agent: agents.hybrid_agent.create_adaptive_agent
+  create_correlation_summary: well_correlation.create_correlation_summary
+  create_flexible_agent: adaptive_tool_executor.create_flexible_agent
+  create_formation_evaluation_summary: formation_evaluation.create_formation_evaluation_summary
+  create_google_adk_hybrid_agent: agents.google_adk_hybrid_agent.create_google_adk_hybrid_agent
+  create_hybrid_agent: agents.hybrid_agent.create_hybrid_agent
+  create_las_tools: tools.las_tools.create_las_tools
+  create_openai_tools_agent: langchain.agents.create_openai_tools_agent
+  create_react_agent: langchain.agents.create_react_agent
+  create_segy_tools: tools.segy_tools.create_segy_tools
+  create_system_tools: tools.system_tools.create_system_tools
+  dataclass: dataclasses.dataclass
+  DataConfig: config.settings.DataConfig
+  datetime: datetime
+  Dict: typing.Dict
+  enhanced_formation_evaluation: enhanced_mcp_tools.enhanced_formation_evaluation
+  enhanced_las_analysis: enhanced_mcp_tools.enhanced_las_analysis
+  enhanced_las_parser: enhanced_mcp_tools.enhanced_las_parser
+  enhanced_las_qc: enhanced_mcp_tools.enhanced_las_qc
+  enhanced_well_correlation_with_qc: enhanced_mcp_tools.enhanced_well_correlation_with_qc
+  Enum: enum.Enum
+  estimate_vshale: formation_evaluation.estimate_vshale
+  evaluate_formation: formation_evaluation.evaluate_formation
+  extract_metadata: robust_las_parser.extract_metadata
+  FastMCP: python_a2a.mcp.FastMCP
+  field: dataclasses.field
+  find_available_port: utils.port_finder.find_available_port
+  find_las_file: enhanced_mcp_tools.find_las_file
+  find_peaks: scipy.signal.find_peaks
+  find_segy_file: production_segy_tools.find_segy_file
+  find_template_file: production_segy_tools.find_template_file
+  FunctionTool: google.adk.tools.FunctionTool
+  gc: gc
+  glob: glob
+  hashlib: hashlib
+  HealthCheckMixin: base_server.HealthCheckMixin
+  hilbert: scipy.signal.hilbert
+  hub: langchain.hub
+  HybridAgent: hybrid_agent.HybridAgent
+  HybridAgentFactory: agents.hybrid_agent.HybridAgentFactory
+  InMemorySessionService: google.adk.sessions.InMemorySessionService
+  InteractiveShell: cli.interactive_shell.InteractiveShell
+  interp1d: scipy.interpolate.interp1d
+  json: json
+  lasio: lasio
+  List: typing.List
+  LiteLlm: google.adk.models.lite_llm.LiteLlm
+  load_config: config.settings.load_config
+  load_las_file: robust_las_parser.load_las_file
+  logging: logging
+  math: math
+  mcp_extract_survey_polygon: production_segy_tools.mcp_extract_survey_polygon
+  mcp_extract_trace_outlines: production_segy_tools.mcp_extract_trace_outlines
+  mcp_get_analysis_catalog: production_segy_tools.mcp_get_analysis_catalog
+  mcp_save_analysis: production_segy_tools.mcp_save_analysis
+  mcp_search_analyses: production_segy_tools.mcp_search_analyses
+  MCPClient: servers.mcp_server.MCPClient
+  MCPConfig: config.settings.MCPConfig
+  MCPServerManager: servers.mcp_server.MCPServerManager
+  MemoryMonitor: production_segy_tools.MemoryMonitor
+  MetaAgentFactory: agents.meta_agent.MetaAgentFactory
+  np: numpy
+  NumpyJSONEncoder: enhanced_mcp_tools.NumpyJSONEncoder
+  OpenAIToolsExecutor: agents.openai_tools_agent.OpenAIToolsExecutor
+  Optional: typing.Optional
+  os: os
+  Path: pathlib.Path
+  pd: pandas
+  peak_prominences: scipy.signal.peak_prominences
+  perform_quality_check: robust_las_parser.perform_quality_check
+  pkg_resources: pkg_resources
+  production_segy_analysis: production_segy_analysis_qc.production_segy_analysis
+  production_segy_parser: production_segy_tools.production_segy_parser
+  production_segy_qc: production_segy_analysis_qc.production_segy_qc
+  production_segy_survey_analysis: production_segy_multifile.production_segy_survey_analysis
+  ProductionMonitor: monitoring.production_monitor.ProductionMonitor
+  ProgressReporter: production_segy_tools.ProgressReporter
+  PromptTemplate: langchain.prompts.PromptTemplate
+  psutil: psutil
+  random: random
+  re: re
+  requests: requests
+  RobustLASFile: robust_las_parser.RobustLASFile
+  Runner: google.adk.runners.Runner
+  segy_complete_metadata_harvester: production_segy_tools.segy_complete_metadata_harvester
+  segyio: segyio
+  SegyioValidator: production_segy_tools.SegyioValidator
+  setup_logging: utils.logging_setup.setup_logging
+  signal: scipy.signal
+  stats: scipy.stats
+  SurveyClassifier: survey_classifier.SurveyClassifier
+  sys: sys
+  SystemMessage: langchain_core.messages.SystemMessage
+  TemplateValidator: production_segy_tools.TemplateValidator
+  threading: threading
+  ThreadPoolExecutor: concurrent.futures.ThreadPoolExecutor
+  time: time
+  to_langchain_agent: python_a2a.langchain.to_langchain_agent
+  to_langchain_tool: python_a2a.langchain.to_langchain_tool
+  Tool: langchain_core.tools.Tool
+  traceback: traceback
+  Tuple: typing.Tuple
+  types: google.genai.types
+  Union: typing.Union
+  yaml: yaml
+
+functions:
+  __enter__:
+    type: sync
+    module: core.platform
+    args: [self]
+  __exit__:
+    type: sync
+    module: core.platform
+    args: [self, exc_type, exc_val, exc_tb]
+  __init__:
+    type: sync
+    module: servers.mcp_server
+    args: [self, server_url]
+  __post_init__:
+    type: sync
+    module: config.settings
+    args: [self]
+  _add_processing_recommendations:
+    type: sync
+    module: survey_classifier
+    args: [self, report, result]
+  _apply_coordinate_scalar:
+    type: sync
+    module: production_segy_tools
+    args: [self, x, y, scalar]
+    params:
+      returns: Tuple
+  _assess_coordinate_quality:
+    type: sync
+    module: production_segy_tools
+    args: [self, coordinates, scalars]
+  _assess_trace_quality:
+    type: sync
+    module: production_segy_tools
+    args: [self, trace_data]
+    params:
+      returns: Dict
+  _calculate_confidence_segyio:
+    type: sync
+    module: survey_classifier
+    args: [self, result]
+  _calculate_header_statistics:
+    type: sync
+    module: survey_classifier
+    args: [self, header_data]
+  _calculate_pca_variance:
+    type: sync
+    module: survey_classifier
+    args: [self, x_coords, y_coords]
+    params:
+      returns: Tuple
+  _calculate_polygon_area_projected:
+    type: sync
+    module: production_segy_tools
+    args: [self, coordinates]
+  _calculate_survey_metrics:
+    type: sync
+    module: production_segy_tools
+    args: [self, coordinates]
+  _call_mcp_tool:
+    type: sync
+    module: agents.openai_tools_agent
+    args: [self, tool_name, params]
+    params:
+      returns: dict
+  _categorize_tool:
+    type: sync
+    module: agents.openai_tools_agent
+    args: [self, tool_name]
+    params:
+      returns: str
+  _check_health:
+    type: sync
+    module: servers.mcp_server
+    args: [self]
+    params:
+      returns: bool
+  _classify_2d_survey_segyio:
+    type: sync
+    module: survey_classifier
+    args: [self, header_data, result]
+    params:
+      returns: bool
+  _classify_3d_survey_segyio:
+    type: sync
+    module: survey_classifier
+    args: [self, header_data, result]
+    params:
+      returns: bool
+  _classify_prestack_gathers_segyio:
+    type: sync
+    module: survey_classifier
+    args: [self, header_data, result]
+    params:
+      returns: bool
+  _classify_shot_gathers_segyio:
+    type: sync
+    module: survey_classifier
+    args: [self, header_data, result]
+    params:
+      returns: bool
+  _convert_to_langchain_tools:
+    type: sync
+    module: agents.openai_tools_agent
+    args: [self]
+    params:
+      returns: List[Tool]
+  _create_agent:
+    type: sync
+    module: main
+    args: [self]
+  _create_agent_with_fallback:
+    type: sync
+    module: main
+    args: [self, mcp_client, tools_response]
+  _create_agents:
+    type: sync
+    module: core.platform
+    args: [self]
+  _create_command_processor:
+    type: sync
+    module: agents.hybrid_agent
+    args: [self]
+  _create_enhanced_description:
+    type: sync
+    module: agents.openai_tools_agent
+    args: [self, tool_info]
+    params:
+      returns: str
+  _create_fallback_handlers:
+    type: sync
+    module: agents.hybrid_agent
+    args: [self]
+    params:
+      returns: Dict
+  _create_fallback_react_prompt:
+    type: sync
+    module: agents.hybrid_agent
+    args: [self]
+    params:
+      returns: PromptTemplate
+  _create_langchain_agent:
+    type: sync
+    module: agents.hybrid_agent
+    args: [self]
+  _create_langchain_tools:
+    type: sync
+    module: agents.hybrid_agent
+    args: [self]
+    params:
+      returns: List[Tool]
+  _create_linear_survey_polygon:
+    type: sync
+    module: production_segy_tools
+    args: [self, coordinates, buffer_width_m]
+  _create_minimal_command_processor:
+    type: sync
+    module: agents.google_adk_hybrid_agent
+    args: [self]
+  _create_react_agent_executor:
+    type: sync
+    module: agents.hybrid_agent
+    args: [self, tools]
+    params:
+      returns: AgentExecutor
+  _create_server:
+    type: sync
+    module: servers.mcp_server
+    args: [self]
+  _create_subsurface_prompt:
+    type: sync
+    module: agents.openai_tools_agent
+    args: [self]
+    params:
+      returns: ChatPromptTemplate
+  _create_tool_executing_executor:
+    type: sync
+    module: agents.google_adk_hybrid_agent
+    args: [self]
+    params:
+      returns: ToolExecutingAgentExecutor
+  _create_tool_execution_instruction:
+    type: sync
+    module: agents.google_adk_hybrid_agent
+    args: [self]
+    params:
+      returns: str
+  _create_tool_functions:
+    type: sync
+    module: agents.google_adk_hybrid_agent
+    args: [self]
+    params:
+      returns: List
+  _detect_clipping:
+    type: sync
+    module: production_segy_tools
+    args: [self, trace_data]
+    params:
+      returns: bool
+  _detect_survey_geometry:
+    type: sync
+    module: production_segy_tools
+    args: [self, coordinates]
+  _determine_stack_type_from_organization:
+    type: sync
+    module: survey_classifier
+    args: [self, header_data]
+    params:
+      returns: str
+  _enhance_react_prompt:
+    type: sync
+    module: agents.hybrid_agent
+    args: [self, react_prompt]
+    params:
+      returns: PromptTemplate
+  _ensure_full_extent_capture:
+    type: sync
+    module: production_segy_tools
+    args: [self, f, coordinates, total_traces]
+  _ensure_google_adk_ready:
+    type: async
+    module: agents.google_adk_hybrid_agent
+    args: [self]
+  _estimate_snr:
+    type: sync
+    module: production_segy_tools
+    args: [self, trace_data]
+    params:
+      returns: float
+  _execute_mcp_tool:
+    type: sync
+    module: agents.openai_tools_agent
+    args: [self, tool_name, query]
+    params:
+      returns: str
+  _execute_with_google_adk:
+    type: async
+    module: agents.google_adk_hybrid_agent
+    args: [self, query]
+    params:
+      returns: str
+  _extract_and_process_file:
+    type: sync
+    module: agents.hybrid_agent
+    args: [self, query, file_extensions, tool_name]
+  _extract_content:
+    type: sync
+    module: main
+    args: [self, result]
+  _extract_content_from_parsing_error:
+    type: sync
+    module: agents.hybrid_agent
+    args: [self, error_str]
+    params:
+      returns: Optional[str]
+  _extract_coordinates_adaptive_sampling:
+    type: sync
+    module: production_segy_tools
+    args: [self, f, total_traces]
+  _extract_filename_from_query:
+    type: sync
+    module: agents.openai_tools_agent
+    args: [self, query]
+    params:
+      returns: str
+  _extract_header_data:
+    type: sync
+    module: survey_classifier
+    args: [self, file_path, max_traces, result]
+    params:
+      returns: Optional[Dict]
+  _extract_mcp_content:
+    type: sync
+    module: agents.openai_tools_agent
+    args: [self, result]
+    params:
+      returns: str
+  _extract_parameters:
+    type: sync
+    module: agents.openai_tools_agent
+    args: [self, query, tool_name]
+    params:
+      returns: dict
+  _extract_result_content:
+    type: sync
+    module: agents.google_adk_hybrid_agent
+    args: [self, result]
+    params:
+      returns: str
+  _format_agent_response:
+    type: sync
+    module: agents.hybrid_agent
+    args: [self, response]
+    params:
+      returns: str
+  _format_generic_response:
+    type: sync
+    module: agents.openai_tools_agent
+    args: [self, data, indicator, tool_name]
+    params:
+      returns: str
+  _format_json_response:
+    type: sync
+    module: agents.hybrid_agent
+    args: [self, json_str]
+    params:
+      returns: str
+  _format_las_analysis:
+    type: sync
+    module: agents.hybrid_agent
+    args: [self, data]
+    params:
+      returns: str
+  _format_polygon_output:
+    type: sync
+    module: production_segy_tools
+    args: [self, coordinates, coordinate_info]
+  _format_quality_analysis:
+    type: sync
+    module: agents.hybrid_agent
+    args: [self, data]
+    params:
+      returns: str
+  _format_quality_issues:
+    type: sync
+    module: agents.hybrid_agent
+    args: [self, quality_data]
+    params:
+      returns: str
+  _format_response:
+    type: sync
+    module: agents.openai_tools_agent
+    args: [self, result, tool_name]
+    params:
+      returns: str
+  _format_segy_analysis:
+    type: sync
+    module: agents.hybrid_agent
+    args: [self, data]
+    params:
+      returns: str
+  _format_segy_response:
+    type: sync
+    module: agents.openai_tools_agent
+    args: [self, data, indicator, tool_name]
+    params:
+      returns: str
+  _format_structured_response:
+    type: sync
+    module: agents.openai_tools_agent
+    args: [self, tool_name, data, indicator]
+    params:
+      returns: str
+  _format_system_status:
+    type: sync
+    module: agents.openai_tools_agent
+    args: [self, data, indicator]
+    params:
+      returns: str
+  _format_text_content:
+    type: sync
+    module: agents.openai_tools_agent
+    args: [self, text_content, tool_name, indicator]
+    params:
+      returns: str
+  _format_text_response:
+    type: sync
+    module: agents.openai_tools_agent
+    args: [self, tool_name, text_content, indicator]
+    params:
+      returns: str
+  _generate_amplitude_envelope:
+    type: sync
+    module: production_segy_tools
+    args: [self, trace_data]
+    params:
+      returns: np.ndarray
+  _generate_batch_recommendations:
+    type: sync
+    module: survey_classifier
+    args: [self, survey_types, sorting_methods, stack_types, total_successful]
+    params:
+      returns: List[str]
+  _generate_file_id:
+    type: sync
+    module: production_segy_tools
+    args: [self, file_path]
+    params:
+      returns: str
+  _generate_outline_summary:
+    type: sync
+    module: production_segy_tools
+    args: [self, trace_outlines]
+    params:
+      returns: Dict
+  _generate_polygon:
+    type: sync
+    module: production_segy_tools
+    args: [self, coordinates]
+    params:
+      returns: Dict
+  _generate_spatial_recommendations:
+    type: sync
+    module: production_segy_tools
+    args: [self, quality, coord_count, polygon_data, geometry]
+  _get_agent_type:
+    type: sync
+    module: main
+    args: [self]
+  _get_fallback_tools:
+    type: sync
+    module: agents.openai_tools_agent
+    args: [self]
+    params:
+      returns: Dict
+  _get_format_description:
+    type: sync
+    module: production_segy_analysis_qc
+    args: [format_code]
+    params:
+      returns: str
+  _get_scalar_mode:
+    type: sync
+    module: production_segy_tools
+    args: [self, scalars]
+  _get_storage_path:
+    type: sync
+    module: production_segy_tools
+    args: [self, analysis_type, file_id]
+    params:
+      returns: str
+  _handle_empty_result:
+    type: sync
+    module: agents.openai_tools_agent
+    args: [self, tool_name, params]
+    params:
+      returns: str
+  _handle_error:
+    type: sync
+    module: agents.meta_agent
+    args: [self, error, query]
+    params:
+      returns: str
+  _initialize_google_adk:
+    type: async
+    module: agents.google_adk_hybrid_agent
+    args: [self]
+  _initialize_mcp_server:
+    type: sync
+    module: main
+    args: [self]
+  _is_empty_result:
+    type: sync
+    module: agents.openai_tools_agent
+    args: [self, result]
+    params:
+      returns: bool
+  _is_json_response:
+    type: sync
+    module: agents.hybrid_agent
+    args: [self, response]
+    params:
+      returns: bool
+  _is_obvious_system_command:
+    type: sync
+    module: agents.google_adk_hybrid_agent
+    args: [self, query]
+    params:
+      returns: bool
+  _load_tools_from_mcp:
+    type: sync
+    module: agents.openai_tools_agent
+    args: [self]
+    params:
+      returns: Dict
+  _make_educated_guess_segyio:
+    type: sync
+    module: survey_classifier
+    args: [self, header_data, result]
+  _matches_criteria:
+    type: sync
+    module: production_segy_tools
+    args: [self, analysis, search_criteria]
+    params:
+      returns: bool
+  _minimal_fallback:
+    type: sync
+    module: agents.google_adk_hybrid_agent
+    args: [self, query]
+    params:
+      returns: str
+  _perform_segyio_classification:
+    type: sync
+    module: survey_classifier
+    args: [self, header_data, result]
+  _postprocess_result:
+    type: sync
+    module: agents.meta_agent
+    args: [self, result, original_query]
+    params:
+      returns: str
+  _preprocess_query:
+    type: sync
+    module: agents.meta_agent
+    args: [self, query]
+    params:
+      returns: str
+  _register_las_tools:
+    type: sync
+    module: servers.mcp_server
+    args: [self]
+  _register_segy_tools:
+    type: sync
+    module: servers.mcp_server
+    args: [self]
+  _register_system_tools:
+    type: sync
+    module: servers.mcp_server
+    args: [self]
+  _remove_none_values:
+    type: sync
+    module: production_segy_tools
+    args: [obj]
+  _setup_monitoring:
+    type: sync
+    module: core.platform
+    args: [self]
+  _setup_openai_agent:
+    type: sync
+    module: agents.openai_tools_agent
+    args: [self]
+    params:
+      returns: AgentExecutor
+  _setup_servers:
+    type: sync
+    module: core.platform
+    args: [self]
+  _show_help:
+    type: sync
+    module: main
+    args: [self]
+  _start_server:
+    type: sync
+    module: servers.mcp_server
+    args: [self]
+  _stop_server:
+    type: sync
+    module: servers.mcp_server
+    args: [self]
+  _try_fallback_handlers:
+    type: sync
+    module: agents.hybrid_agent
+    args: [self, query, original_error]
+    params:
+      returns: str
+  _update_catalog:
+    type: sync
+    module: production_segy_tools
+    args: [self, file_id, file_path, analysis_type, timestamp]
+  _validate_tool_parameters:
+    type: sync
+    module: agents.openai_tools_agent
+    args: [self, tool_name, params]
+    params:
+      returns: str
+  _verify_agents:
+    type: sync
+    module: core.platform
+    args: [self]
+  _verify_meta_agent:
+    type: sync
+    module: agents.meta_agent
+    args: [self, meta_agent]
+  _wait_for_mcp_server:
+    type: sync
+    module: main
+    args: [self]
+  _wait_for_servers:
+    type: sync
+    module: core.platform
+    args: [self]
+  _wrap_agent_for_compatibility:
+    type: sync
+    module: main
+    args: [self, agent]
+  aggregate_ebcdic_information:
+    type: sync
+    module: production_segy_tools
+    args: [target, source]
+    params:
+      returns: None
+  analyze_amplitude_distribution_segyio:
+    type: sync
+    module: production_segy_analysis_qc
+    args: [self, file_path, max_traces]
+    params:
+      returns: Dict
+  analyze_coordinates:
+    type: sync
+    module: production_segy_tools
+    args: [segy_file, sample_indices]
+    params:
+      returns: dict
+  analyze_curve:
+    type: sync
+    module: robust_las_parser
+    args: [las, curve_name]
+    params:
+      returns: Dict
+  analyze_quality:
+    type: sync
+    module: production_segy_tools
+    args: [self, file_path, survey_type]
+    params:
+      returns: Tuple
+  analyze_spatial_distribution:
+    type: sync
+    module: production_segy_tools
+    args: [segy_file, sample_indices]
+    params:
+      returns: Dict
+  analyze_survey_geometry_segyio:
+    type: sync
+    module: production_segy_analysis_qc
+    args: [self, file_path, max_traces]
+    params:
+      returns: Dict
+  analyze_trace_characteristics:
+    type: sync
+    module: production_segy_tools
+    args: [segy_file, sample_indices]
+    params:
+      returns: dict
+  assess_binary_quality:
+    type: sync
+    module: production_segy_tools
+    args: [segy_file]
+    params:
+      returns: dict
+  assess_coordinate_system:
+    type: sync
+    module: production_segy_tools
+    args: [metadata]
+    params:
+      returns: str
+  assess_data_quality_segyio:
+    type: sync
+    module: production_segy_analysis_qc
+    args: [self, file_path, survey_type, amplitude_stats, geometry_info]
+    params:
+      returns: Dict
+  assess_file_complexity:
+    type: sync
+    module: production_segy_tools
+    args: [metadata]
+    params:
+      returns: str
+  assess_header_consistency:
+    type: sync
+    module: production_segy_tools
+    args: [metadata]
+    params:
+      returns: str
+  assess_text_quality:
+    type: sync
+    module: production_segy_tools
+    args: [lines]
+    params:
+      returns: Dict
+  batch_classify_directory:
+    type: sync
+    module: survey_classifier
+    args: [directory_path, pattern]
+    params:
+      returns: Dict
+  calculate_coordinate_ranges:
+    type: sync
+    module: production_segy_tools
+    args: [coordinate_data]
+    params:
+      returns: dict
+  calculate_data_volume:
+    type: sync
+    module: production_segy_tools
+    args: [metadata]
+    params:
+      returns: Dict
+  calculate_documentation_score:
+    type: sync
+    module: production_segy_tools
+    args: [extracted_info]
+    params:
+      returns: int
+  calculate_effective_porosity:
+    type: sync
+    module: formation_evaluation
+    args: [total_porosity, vshale, shale_porosity]
+    params:
+      returns: np.ndarray
+  calculate_porosity:
+    type: sync
+    module: formation_evaluation
+    args: [density_values, matrix_density, fluid_density]
+    params:
+      returns: np.ndarray
+  calculate_shale_volume:
+    type: tool
+    module: tools.las_tools
+    args: [file_path, curve]
+  calculate_trace_statistics:
+    type: sync
+    module: production_segy_tools
+    args: [segy_file, sample_indices]
+    params:
+      returns: dict
+  calculate_water_saturation:
+    type: sync
+    module: formation_evaluation
+    args: [resistivity, porosity, rw, a, m, n]
+    params:
+      returns: np.ndarray
+  call_tool:
+    type: sync
+    module: servers.mcp_server
+    args: [self, tool_name, input_data]
+    params:
+      returns: Dict
+  categorize_file_size:
+    type: sync
+    module: production_segy_tools
+    args: [size_mb]
+    params:
+      returns: str
+  check_memory_limit:
+    type: sync
+    module: production_segy_tools
+    args: [self]
+    params:
+      returns: bool
+  classify_multiple_files:
+    type: sync
+    module: survey_classifier
+    args: [self, file_paths, max_traces_per_file]
+    params:
+      returns: Dict
+  classify_survey:
+    type: sync
+    module: survey_classifier
+    args: [self, segy_file_path, template_path, max_traces]
+    params:
+      returns: Dict
+  classify_survey_from_spatial:
+    type: sync
+    module: production_segy_tools
+    args: [spatial_info]
+    params:
+      returns: Dict
+  classify_survey_from_traces:
+    type: sync
+    module: production_segy_tools
+    args: [spatial_data]
+    params:
+      returns: dict
+  classify_survey_type:
+    type: sync
+    module: production_segy_tools
+    args: [self, file_path]
+    params:
+      returns: Tuple
+  complete_segy_analysis_workflow:
+    type: sync
+    module: production_segy_tools
+    args: [segy_file_path]
+    params:
+      returns: Dict
+  correlate_segments:
+    type: sync
+    module: well_correlation
+    args: [reference_segments, target_segments, depth_tolerance]
+  correlate_wells:
+    type: sync
+    module: well_correlation
+    args: [well_files, marker_curve, depth_tolerance, prominence, min_distance]
+  correlate_wells_adaptive:
+    type: sync
+    module: well_correlation
+    args: [well_files, marker_curve, adaptive_params]
+  create:
+    type: sync
+    module: agents.meta_agent
+    args: [self]
+    params:
+      returns: MetaAgent
+  create_adaptive_agent:
+    type: sync
+    module: agents.hybrid_agent
+    args: [mcp_server]
+  create_correlation_guidance:
+    type: sync
+    module: enhanced_mcp_tools
+    args: [well_files, data_dir]
+  create_correlation_summary:
+    type: sync
+    module: well_correlation
+    args: [result]
+  create_default_config:
+    type: sync
+    module: production_segy_multifile
+    args: [config_path]
+  create_default_template:
+    type: sync
+    module: production_segy_tools
+    args: [self, template_dir]
+    params:
+      returns: str
+  create_error_response:
+    type: sync
+    module: tools.las_tools
+    args: [error_message, details, suggestions]
+    params:
+      returns: Dict
+  create_formation_evaluation_summary:
+    type: sync
+    module: formation_evaluation
+    args: [evaluation_result]
+    params:
+      returns: str
+  create_google_adk_hybrid_agent:
+    type: sync
+    module: agents.google_adk_hybrid_agent
+    args: [mcp_url, config]
+    params:
+      returns: ToolExecutingHybridAgent
+  create_hybrid_agent:
+    type: sync
+    module: agents.hybrid_agent
+    args: [a2a_url, mcp_url, config]
+    params:
+      returns: HybridAgent
+  create_intelligent_template:
+    type: sync
+    module: production_segy_tools
+    args: [file_path]
+    params:
+      returns: Dict
+  create_las_tools:
+    type: sync
+    module: tools.las_tools
+    args: [mcp_server, data_config]
+    params:
+      returns: List[str]
+  create_pure_reasoning_agent:
+    type: sync
+    module: agents.google_adk_hybrid_agent
+    args: [mcp_url, config]
+    params:
+      returns: ToolExecutingHybridAgent
+  create_segy_tools:
+    type: sync
+    module: tools.segy_tools
+    args: [mcp_server, data_config]
+    params:
+      returns: List[str]
+  create_simplified_version:
+    type: sync
+    module: production_segy_tools
+    args: [metadata]
+  create_summary_version:
+    type: sync
+    module: production_segy_tools
+    args: [metadata]
+  create_survey_summary:
+    type: sync
+    module: production_segy_multifile
+    args: [self, processing_results]
+    params:
+      returns: Dict
+  create_system_tools:
+    type: sync
+    module: tools.system_tools
+    args: [mcp_server, data_config]
+    params:
+      returns: List[str]
+  create_tool_func:
+    type: sync
+    module: agents.openai_tools_agent
+    args: [tn]
+  create_tool_function:
+    type: sync
+    module: agents.hybrid_agent
+    args: [tool_name]
+  curve_exists:
+    type: sync
+    module: robust_las_parser
+    args: [self, mnemonic]
+  debug_available_binfields:
+    type: sync
+    module: production_segy_tools
+  default:
+    type: sync
+    module: enhanced_mcp_tools
+    args: [self, obj]
+  detect_file_type:
+    type: sync
+    module: tools.system_tools
+    args: [pattern_or_filename]
+    params:
+      returns: str
+  detect_segy_format:
+    type: sync
+    module: production_segy_tools
+    args: [segy_file]
+    params:
+      returns: str
+  detect_survey_type_for_qc:
+    type: sync
+    module: production_segy_analysis_qc
+    args: [self, file_path]
+    params:
+      returns: SurveyType
+  determine_organization_type:
+    type: sync
+    module: production_segy_tools
+    args: [cdp_count, inline_count, crossline_count]
+    params:
+      returns: str
+  directory_info:
+    type: sync
+    module: agents.google_adk_hybrid_agent
+    args: [directory_path]
+    params:
+      returns: dict
+  dummy_server:
+    type: sync
+    module: servers.base_server
+  enhanced_direct_command_processor:
+    type: sync
+    module: agents.hybrid_agent
+    args: [command_str]
+    params:
+      returns: Optional[str]
+  enhanced_formation_evaluation:
+    type: sync
+    module: enhanced_mcp_tools
+    args: [file_path, data_dir, llm_agent]
+  enhanced_las_analysis:
+    type: sync
+    module: enhanced_mcp_tools
+    args: [file_path, curves, data_dir]
+  enhanced_las_parser:
+    type: sync
+    module: enhanced_mcp_tools
+    args: [file_path, data_dir]
+  enhanced_las_qc:
+    type: sync
+    module: enhanced_mcp_tools
+    args: [file_path, data_dir]
+  enhanced_well_correlation:
+    type: sync
+    module: enhanced_mcp_tools
+    args: [well_list, marker_curve, data_dir, llm_agent]
+  enhanced_well_correlation_with_qc:
+    type: sync
+    module: enhanced_mcp_tools
+    args: [well_list, marker_curve, data_dir, llm_agent]
+  ensure_storage_directory:
+    type: sync
+    module: production_segy_tools
+    args: [self]
+  estimate_json_size:
+    type: sync
+    module: production_segy_tools
+    args: [obj]
+  estimate_memory_usage:
+    type: sync
+    module: production_segy_tools
+    args: [segy_file]
+    params:
+      returns: float
+  estimate_processing_requirements:
+    type: sync
+    module: production_segy_tools
+    args: [metadata]
+    params:
+      returns: dict
+  estimate_vshale:
+    type: sync
+    module: formation_evaluation
+    args: [gr_values, gr_clean, gr_shale]
+    params:
+      returns: np.ndarray
+  evaluate_formation:
+    type: sync
+    module: formation_evaluation
+    args: [las_file, gr_curve, density_curve, resistivity_curve, neutron_curve, matrix_density, fluid_density, rw, vsh_cutoff,
+      porosity_cutoff, sw_cutoff]
+    params:
+      returns: Dict
+  execute_query:
+    type: sync
+    module: agents.openai_tools_agent
+    args: [self, query]
+    params:
+      returns: str
+  extract_binary_metadata:
+    type: sync
+    module: production_segy_tools
+    args: [segy_file]
+    params:
+      returns: Dict
+  extract_complete_metadata:
+    type: sync
+    module: production_segy_tools
+    args: [filepath, include_trace_sampling, trace_sample_size, include_statistics]
+    params:
+      returns: Dict
+  extract_coordinate_info:
+    type: sync
+    module: production_segy_tools
+    args: [segy_file]
+    params:
+      returns: Dict
+  extract_curve_segments:
+    type: sync
+    module: well_correlation
+    args: [depth, curve_data, inflection_points, padding]
+  extract_ebcdic_metadata:
+    type: sync
+    module: production_segy_tools
+    args: [segy_file]
+    params:
+      returns: Dict
+  extract_file_info:
+    type: sync
+    module: production_segy_tools
+    args: [filepath, segy_file]
+    params:
+      returns: Dict
+  extract_file_path_from_params:
+    type: sync
+    module: tools.las_tools
+    args: [file_path]
+  extract_metadata:
+    type: sync
+    module: robust_las_parser
+    args: [las]
+    params:
+      returns: Dict
+  extract_processing_indicators:
+    type: sync
+    module: production_segy_tools
+    args: [segy_file]
+    params:
+      returns: dict
+  extract_survey_parameters:
+    type: sync
+    module: production_segy_tools
+    args: [segy_file]
+    params:
+      returns: Dict
+  extract_survey_polygon:
+    type: sync
+    module: production_segy_tools
+    args: [self, segy_file_path, coordinate_sample_rate]
+    params:
+      returns: Dict
+  extract_technical_specs:
+    type: sync
+    module: production_segy_tools
+    args: [segy_file]
+    params:
+      returns: Dict
+  extract_trace_metadata:
+    type: sync
+    module: production_segy_tools
+    args: [segy_file, trace_sample_size, include_statistics]
+    params:
+      returns: Dict
+  extract_trace_outlines:
+    type: sync
+    module: production_segy_tools
+    args: [self, segy_file_path, trace_sample_rate, outline_decimation]
+    params:
+      returns: Dict
+  FC_to_text:
+    type: sync
+    module: production_segy_analysis_qc
+    args: [format_code]
+    params:
+      returns: str
+  find_las_file:
+    type: sync
+    module: enhanced_mcp_tools
+    args: [file_path, data_dir]
+    params:
+      returns: str
+  find_las_files_by_pattern:
+    type: sync
+    module: enhanced_mcp_tools
+    args: [pattern, data_dir]
+  find_segy_file:
+    type: sync
+    module: production_segy_tools
+    args: [file_path, data_dir]
+    params:
+      returns: str
+  find_survey_files:
+    type: sync
+    module: production_segy_multifile
+    args: [self, pattern, data_dir]
+    params:
+      returns: List[str]
+  find_template_file:
+    type: sync
+    module: production_segy_tools
+    args: [template_path, template_dir]
+    params:
+      returns: str
+  finish:
+    type: sync
+    module: production_segy_tools
+    args: [self]
+  format_file_selection_response:
+    type: sync
+    module: enhanced_mcp_tools
+    args: [selection_result]
+  format_files_by_type:
+    type: sync
+    module: tools.system_tools
+    args: [file_paths, config]
+    params:
+      returns: str
+  format_generic_files:
+    type: sync
+    module: tools.system_tools
+    args: [file_paths, pattern]
+    params:
+      returns: str
+  formation_evaluation:
+    type: tool
+    module: tools.las_tools
+    args: [file_path]
+  from_dict:
+    type: sync
+    module: production_segy_multifile
+    args: [cls, config_dict]
+    params:
+      returns: SEGYProcessingConfig
+  from_direct_parsing:
+    type: sync
+    module: robust_las_parser
+    args: [cls, file_path]
+  from_file:
+    type: sync
+    module: production_segy_multifile
+    args: [cls, config_path]
+    params:
+      returns: SEGYProcessingConfig
+  from_lasio:
+    type: sync
+    module: robust_las_parser
+    args: [cls, las_obj, file_path]
+  generate_classification_report:
+    type: sync
+    module: survey_classifier
+    args: [self, classification_result]
+    params:
+      returns: str
+  generate_processing_summary:
+    type: sync
+    module: production_segy_tools
+    args: [metadata]
+    params:
+      returns: Dict
+  generate_recommendations:
+    type: sync
+    module: production_segy_tools
+    args: [metadata]
+    params:
+      returns: List[str]
+  get_analysis_catalog:
+    type: sync
+    module: production_segy_tools
+    args: [self]
+    params:
+      returns: Dict
+  get_available_memory_gb:
+    type: sync
+    module: production_segy_tools
+    args: [self]
+    params:
+      returns: float
+  get_available_tools:
+    type: sync
+    module: agents.openai_tools_agent
+    args: [self]
+    params:
+      returns: Dict
+  get_classification_statistics:
+    type: sync
+    module: survey_classifier
+    args: [self]
+    params:
+      returns: Dict
+  get_current_memory:
+    type: sync
+    module: production_segy_tools
+    args: [self]
+    params:
+      returns: int
+  get_curve_data:
+    type: sync
+    module: robust_las_parser
+    args: [self, mnemonic]
+  get_curve_names:
+    type: sync
+    module: robust_las_parser
+    args: [self]
+  get_depth_range:
+    type: sync
+    module: robust_las_parser
+    args: [self]
+  get_mcp_server:
+    type: sync
+    module: main
+    args: [self]
+  get_memory_usage_mb:
+    type: sync
+    module: production_segy_tools
+    args: [self]
+    params:
+      returns: float
+  get_segyio_version:
+    type: sync
+    module: production_segy_tools
+  get_stats:
+    type: sync
+    module: agents.meta_agent
+    args: [self]
+  get_status:
+    type: sync
+    module: servers.mcp_server
+    args: [self]
+    params:
+      returns: dict
+  get_system_status:
+    type: sync
+    module: agents.meta_agent
+    args: [self]
+    params:
+      returns: Dict
+  get_tools:
+    type: sync
+    module: servers.mcp_server
+    args: [self]
+    params:
+      returns: Dict
+  health_check:
+    type: sync
+    module: agents.meta_agent
+    args: [self]
+    params:
+      returns: Dict
+  health_check_with_retry:
+    type: sync
+    module: servers.base_server
+    args: [self, max_retries, retry_delay]
+    params:
+      returns: bool
+  identify_inflection_points:
+    type: sync
+    module: well_correlation
+    args: [depth, curve_data, window_size, prominence, min_distance]
+  identify_pay_zones:
+    type: sync
+    module: formation_evaluation
+    args: [depth, vshale, porosity, sw, vsh_cutoff, porosity_cutoff, sw_cutoff]
+    params:
+      returns: List[Dict]
+  initialize:
+    type: sync
+    module: main
+    args: [self]
+  integrate_with_existing_metadata:
+    type: sync
+    module: production_segy_tools
+    args: [existing_metadata, polygon_data, trace_data]
+    params:
+      returns: Dict
+  interpret_coordinate_scalar:
+    type: sync
+    module: production_segy_tools
+    args: [scalar_value]
+    params:
+      returns: str
+  interpret_measurement_system:
+    type: sync
+    module: production_segy_tools
+    args: [system_code]
+    params:
+      returns: str
+  invoke:
+    type: sync
+    module: agents.google_adk_hybrid_agent
+    args: [self, input_dict]
+    params:
+      returns: Dict
+  is_ready:
+    type: sync
+    module: servers.base_server
+    args: [self]
+    params:
+      returns: bool
+  is_running:
+    type: sync
+    module: servers.base_server
+    args: [self]
+    params:
+      returns: bool
+  las_analysis:
+    type: tool
+    module: tools.las_tools
+    args: [file_path, curves]
+  las_parser:
+    type: tool
+    module: tools.las_tools
+    args: [file_path]
+  las_qc:
+    type: tool
+    module: tools.las_tools
+    args: [file_path]
+  list_files:
+    type: sync
+    module: agents.google_adk_hybrid_agent
+    args: [pattern]
+    params:
+      returns: dict
+  load_analysis_results:
+    type: sync
+    module: production_segy_tools
+    args: [self, file_id, analysis_type]
+    params:
+      returns: Dict
+  load_config:
+    type: sync
+    module: config.settings
+    params:
+      returns: Config
+  load_config_from_file:
+    type: sync
+    module: config.settings
+    args: [config_file]
+    params:
+      returns: Config
+  load_las_file:
+    type: sync
+    module: robust_las_parser
+    args: [file_path]
+    params:
+      returns: Tuple
+  main:
+    type: sync
+    module: main
+  mcp_extract_survey_polygon:
+    type: sync
+    module: production_segy_tools
+    args: [file_path, coordinate_sample_rate, max_coordinates, return_format]
+    params:
+      returns: Dict
+  mcp_extract_trace_outlines:
+    type: sync
+    module: production_segy_tools
+    args: [file_path, trace_sample_rate, max_traces, return_format]
+    params:
+      returns: Dict
+  mcp_get_analysis_catalog:
+    type: sync
+    module: production_segy_tools
+    params:
+      returns: Dict
+  mcp_quick_segy_summary:
+    type: tool
+    module: tools.segy_tools
+    args: [file_path]
+  mcp_save_analysis:
+    type: sync
+    module: production_segy_tools
+    args: [file_path, analysis_type, analysis_data]
+    params:
+      returns: Dict
+  mcp_search_analyses:
+    type: sync
+    module: production_segy_tools
+    args: [search_criteria]
+    params:
+      returns: List[Dict]
+  mcp_segy_analysis:
+    type: tool
+    module: tools.segy_tools
+    args: [file_path]
+  mcp_segy_analysis_catalog:
+    type: tool
+    module: tools.segy_tools
+  mcp_segy_classify:
+    type: tool
+    module: tools.segy_tools
+    args: [file_path]
+  mcp_segy_complete_metadata_harvester:
+    type: tool
+    module: tools.segy_tools
+    args: [file_path]
+  mcp_segy_parser:
+    type: tool
+    module: tools.segy_tools
+    args: [file_path]
+  mcp_segy_qc:
+    type: tool
+    module: tools.segy_tools
+    args: [file_path]
+  mcp_segy_save_analysis:
+    type: tool
+    module: tools.segy_tools
+    args: [file_path, analysis_type, analysis_data]
+  mcp_segy_search_analyses:
+    type: tool
+    module: tools.segy_tools
+    args: [search_text]
+  mcp_segy_survey_analysis:
+    type: tool
+    module: tools.segy_tools
+    args: [file_pattern]
+  mcp_segy_survey_polygon:
+    type: tool
+    module: tools.segy_tools
+    args: [file_path]
+  mcp_segy_trace_outlines:
+    type: tool
+    module: tools.segy_tools
+    args: [file_path]
+  minimal_command_processor:
+    type: sync
+    module: agents.google_adk_hybrid_agent
+    args: [command_str]
+    params:
+      returns: Optional[str]
+  normalize_depths:
+    type: sync
+    module: well_correlation
+    args: [well_data, base_well_idx]
+  parse_ebcdic_content:
+    type: sync
+    module: production_segy_tools
+    args: [lines]
+    params:
+      returns: Dict
+  perform_quality_check:
+    type: sync
+    module: robust_las_parser
+    args: [las]
+    params:
+      returns: Dict
+  preprocess_agent_input:
+    type: sync
+    module: enhanced_mcp_tools
+    args: [input_str]
+  preprocess_curve:
+    type: sync
+    module: well_correlation
+    args: [curve_data, window_size]
+  process_single_file:
+    type: sync
+    module: production_segy_multifile
+    args: [self, file_path, template_path, operation]
+    params:
+      returns: Dict
+  process_survey_parallel:
+    type: sync
+    module: production_segy_multifile
+    args: [self, file_paths, template_path, operation]
+    params:
+      returns: Dict
+  process_with_progress:
+    type: sync
+    module: production_segy_multifile
+    args: [file_path]
+  production_segy_analysis:
+    type: sync
+    module: production_segy_analysis_qc
+    args: [file_path, template_path, analysis_type, data_dir, template_dir]
+  production_segy_parser:
+    type: sync
+    module: production_segy_tools
+    args: [file_path, template_path, data_dir, template_dir]
+  production_segy_qc:
+    type: sync
+    module: production_segy_analysis_qc
+    args: [file_path, template_path, data_dir, template_dir]
+  production_segy_survey_analysis:
+    type: sync
+    module: production_segy_multifile
+    args: [file_pattern, data_dir, template_dir, config_path]
+  quick_classify_survey:
+    type: sync
+    module: survey_classifier
+    args: [file_path, max_traces]
+    params:
+      returns: Dict
+  quick_segy_summary:
+    type: sync
+    module: agents.google_adk_hybrid_agent
+    args: [file_path]
+    params:
+      returns: dict
+  quick_start:
+    type: sync
+    module: main
+  replace_truncation_logic:
+    type: sync
+    module: production_segy_tools
+  run:
+    type: sync
+    module: agents.meta_agent
+    args: [self, query]
+  run_in_thread:
+    type: sync
+    module: servers.base_server
+    args: [self, target_func]
+  run_interactive:
+    type: sync
+    module: main
+    args: [self]
+  run_mcp_server:
+    type: sync
+    module: servers.mcp_server
+  safe_bin_read:
+    type: sync
+    module: production_segy_tools
+    args: [segy_file, field]
+    params:
+      returns: Any
+  save_analysis_results:
+    type: sync
+    module: production_segy_tools
+    args: [self, file_path, analysis_type, analysis_data]
+    params:
+      returns: Dict
+  save_to_file:
+    type: sync
+    module: production_segy_multifile
+    args: [self, config_path]
+  search_analyses:
+    type: sync
+    module: production_segy_tools
+    args: [self, search_criteria]
+    params:
+      returns: List[Dict]
+  segy_classify:
+    type: sync
+    module: agents.google_adk_hybrid_agent
+    args: [file_path]
+    params:
+      returns: dict
+  segy_complete_metadata_harvester:
+    type: sync
+    module: production_segy_tools
+  segy_parser:
+    type: sync
+    module: agents.google_adk_hybrid_agent
+    args: [file_path]
+    params:
+      returns: dict
+  segy_parser_placeholder:
+    type: tool
+    module: tools.segy_tools
+  segy_qc:
+    type: sync
+    module: agents.google_adk_hybrid_agent
+    args: [file_path]
+    params:
+      returns: dict
+  select_files_from_matches:
+    type: sync
+    module: enhanced_mcp_tools
+    args: [matches, selection_mode, max_files]
+  shutdown:
+    type: sync
+    module: main
+    args: [self]
+  simple_dtw:
+    type: sync
+    module: well_correlation
+    args: [x, y]
+  smart_truncate_metadata_json:
+    type: sync
+    module: production_segy_tools
+    args: [metadata_dict, max_length, target_format]
+  start:
+    type: sync
+    module: servers.base_server
+    args: [self]
+  stop:
+    type: sync
+    module: servers.base_server
+    args: [self]
+  suggest_gc:
+    type: sync
+    module: production_segy_tools
+    args: [self]
+    params:
+      returns: bool
+  system_status:
+    type: sync
+    module: agents.google_adk_hybrid_agent
+    args: [query]
+    params:
+      returns: dict
+  test_platform:
+    type: sync
+    module: main
+  to_dict:
+    type: sync
+    module: production_segy_multifile
+    args: [self]
+    params:
+      returns: Dict
+  tool_func:
+    type: sync
+    module: agents.openai_tools_agent
+    args: [query]
+    params:
+      returns: str
+  tool_function:
+    type: sync
+    module: agents.hybrid_agent
+    args: [input_text]
+    params:
+      returns: str
+  try_multiple_curves:
+    type: sync
+    module: well_correlation
+    args: [well_files, curves]
+  try_multiple_curves_and_params:
+    type: sync
+    module: enhanced_mcp_tools
+    args: [well_files]
+  update:
+    type: sync
+    module: production_segy_tools
+    args: [self, increment, message]
+  update_quality_metrics:
+    type: sync
+    module: production_segy_tools
+    args: [target, source]
+    params:
+      returns: None
+  url:
+    type: sync
+    module: servers.base_server
+    args: [self]
+    params:
+      returns: str
+  validate_binfield_access:
+    type: sync
+    module: production_segy_tools
+    args: [segy_file]
+  validate_classification_result:
+    type: sync
+    module: survey_classifier
+    args: [self, result]
+    params:
+      returns: Tuple
+  validate_config:
+    type: sync
+    module: production_segy_multifile
+    args: [config_path]
+    params:
+      returns: Dict
+  validate_file_structure:
+    type: sync
+    module: production_segy_tools
+    args: [self, file_path]
+    params:
+      returns: Dict
+  validate_las_file:
+    type: sync
+    module: tools.las_tools
+    args: [file_path]
+    params:
+      returns: bool
+  validate_survey_files:
+    type: sync
+    module: production_segy_multifile
+    args: [self, file_paths]
+    params:
+      returns: Dict
+  wait_ready:
+    type: sync
+    module: servers.base_server
+    args: [self, timeout, check_interval]
+    params:
+      returns: bool
+  well_correlation:
+    type: tool
+    module: tools.las_tools
+    args: [well_list, marker_curve]
+  wrapped_target:
+    type: sync
+    module: servers.base_server
+
+variables:
+  A2A_HOST:
+    type: env
+    params:
+      caller: [os.getenv]
+      path: [config.settings]
+  A2A_PORT:
+    type: env
+    params:
+      caller: [os.getenv]
+      path: [config.settings]
+  DATA_DIR:
+    type: env
+    params:
+      caller: [os.getenv]
+      path: [config.settings]
+  DEBUG:
+    type: env
+    params:
+      caller: [os.getenv]
+      path: [config.settings]
+  DRY_RUN:
+    type: env
+    params:
+      caller: [os.getenv]
+      path: [config.settings]
+  HEALTH_CHECK_INTERVAL:
+    type: env
+    params:
+      caller: [os.getenv]
+      path: [config.settings]
+  LOG_DIR:
+    type: env
+    params:
+      caller: [os.getenv]
+      path: [config.settings]
+  LOG_FORMAT:
+    type: env
+    params:
+      caller: [os.getenv]
+      path: [config.settings]
+  LOG_LEVEL:
+    type: env
+    params:
+      caller: [os.getenv]
+      path: [config.settings]
+  MAX_EXECUTION_TIME:
+    type: env
+    params:
+      caller: [os.getenv]
+      path: [config.settings]
+  MAX_ITERATIONS:
+    type: env
+    params:
+      caller: [os.getenv]
+      path: [config.settings]
+  MAX_TOKENS:
+    type: env
+    params:
+      caller: [os.getenv]
+      path: [config.settings]
+  MCP_HOST:
+    type: env
+    params:
+      caller: [os.getenv]
+      path: [config.settings]
+  MCP_PORT:
+    type: env
+    params:
+      caller: [os.getenv]
+      path: [config.settings]
+  MONITORING_ENABLED:
+    type: env
+    params:
+      caller: [os.getenv]
+      path: [config.settings]
+  OPENAI_API_KEY:
+    type: env
+    params:
+      caller: [os.getenv]
+      path: [agents.google_adk_hybrid_agent]
+  OPENAI_MODEL:
+    type: env
+    params:
+      caller: [os.getenv]
+      path: [config.settings]
+  PARALLEL_PROCESSING:
+    type: env
+    params:
+      caller: [os.getenv]
+      path: [config.settings]
+  TEMPERATURE:
+    type: env
+    params:
+      caller: [os.getenv]
+      path: [config.settings]
+  VERBOSE:
+    type: env
+    params:
+      caller: [os.getenv]
+      path: [config.settings]
+
+files:
+  ./:
+    type: pattern
+    actions: [read]
+    params:
+      patterns: ['*', 'os.path.join(data_config.data_dir, ''*.las'')', 'os.path.join(data_config.data_dir, ''*.LAS'')', 'os.path.join(data_config.data_dir,
+          ''*.sgy'')', 'os.path.join(data_config.data_dir, ''*.segy'')', 'os.path.join(data_config.data_dir, ''*.SGY'')',
+        'os.path.join(data_config.data_dir, ''*.SEGY'')', '*.sgy', '*.SGY', '*.SEGY']
+      links: [pattern, os.path.join]
+      caller: [mcp_quick_segy_summary, system_status, directory_info, health_check, batch_classify_directory, find_las_files_by_pattern]
+  ./data:
+    type: variable
+    actions: [read]
+    params:
+      caller: [os.path.abspath]
+  analysis_catalog.json:
+    type: pattern
+    actions: [read]
+    params:
+      caller: [os.path.join]
+      pattern: [self.storage_dir, catalog, analysis_catalog.json]
+  catalog_path:
+    type: variable
+    actions: [read, write]
+    params:
+      caller: [os.path.exists, open, json.load]
+  config.data.data_dir:
+    type: variable
+    actions: [read]
+    params:
+      caller: [Path]
+  config_path:
+    type: variable
+    actions: [read, write]
+    params:
+      caller: [open, yaml.safe_load, json.load, os.path.dirname, os.path.isfile]
+      alias: [f]
+  current_dir_path:
+    type: variable
+    actions: [read]
+    params:
+      caller: [os.path.isfile, os.path.abspath]
+  data_config.data_dir:
+    type: variable
+    actions: [read]
+    params:
+      caller: [os.path.exists]
+  default_template_path:
+    type: variable
+    actions: [write]
+    params:
+      caller: [open]
+      alias: [f]
+  directory:
+    type: literal
+    actions: [read]
+    params:
+      caller: [Path(directory_path)]
+  directory_path:
+    type: variable
+    actions: [read]
+    params:
+      caller: [Path]
+  file_name:
+    type: variable
+    actions: [read]
+    params:
+      caller: [os.path.exists, os.path.join]
+  file_path:
+    type: variable
+    actions: [read]
+    params:
+      caller: [os.path.isfile, segyio.open, os.path.abspath, os.path.join, os.path.basename, open, lasio.read]
+  filepath:
+    type: variable
+    actions: [read]
+    params:
+      caller: [segyio.open, os.path.basename]
+  full_file_path:
+    type: variable
+    actions: [read]
+    params:
+      caller: [os.path.isfile, os.path.basename, segyio.open]
+  full_path:
+    type: variable
+    actions: [read]
+    params:
+      caller: [os.path.exists, os.path.basename, os.path.isfile]
+  full_template_path:
+    type: variable
+    actions: [read]
+    params:
+      caller: [os.path.isfile]
+  las.source_file:
+    type: variable
+    actions: [read]
+    params:
+      caller: [os.path.basename]
+  path:
+    type: variable
+    actions: [read]
+    params:
+      caller: [os.path.isfile, os.path.join, os.path.basename]
+  potential_path:
+    type: variable
+    actions: [read]
+    params:
+      caller: [os.path.isfile, os.path.abspath]
+  resolved_file_path:
+    type: variable
+    actions: [read]
+    params:
+      caller: [os.path.isfile]
+  search_path/:
+    type: variable
+    actions: [read]
+    params:
+      links: [search_path]
+      caller: [find_survey_files]
+  search_pattern/:
+    type: variable
+    actions: [read]
+    params:
+      links: [search_pattern]
+      caller: [list_files]
+  segy_file_path:
+    type: variable
+    actions: [read]
+    params:
+      caller: [segyio.open, os.path.basename]
+  storage_path:
+    type: variable
+    actions: [write, read]
+    params:
+      caller: [open, os.path.exists, json.load]
+      alias: [f]
+  target_dir:
+    type: pattern
+    actions: [read]
+    params:
+      caller: [os.path.join, os.path.exists]
+      pattern: [data_config.data_dir, target_dir]
+  template_dir:
+    type: variable
+    actions: [read]
+    params:
+      caller: [os.makedirs]
+  template_path:
+    type: variable
+    actions: [read]
+    params:
+      caller: [os.path.isfile, os.path.join]
+
+networks:
+  localhost:
+    type: api
+    actions: [GET]
+    urls: [/]
+    protocols: [http]
+    ports: ["5000", "7000"]
+    params:
+      links: [a2a_url, mcp_url]
